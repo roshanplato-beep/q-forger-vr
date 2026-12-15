@@ -44,6 +44,23 @@ npm run dev -- --host --port 5173
 
 `adb reverse` is lost when the cable is unplugged or the headset sleeps; run step 3 again.
 
+### Live with Beni's backend, one command
+
+With Beni's repo cloned next to this folder (`..\Quantum-Learnathon-\backend`, set up once as its
+README says), plug in the headset and run:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\quest-live.ps1
+```
+
+It starts the backend (port 8000) and the dev server (port 5173) in their own windows if they
+are not already running, checks `/health`, forwards both ports over USB and opens
+`http://localhost:5173/?source=live` in the Quest Browser. `-Backend <path>` points it at another
+backend folder. Run it again after the cable drops.
+
+The Vercel build (https://qforge-vr.vercel.app) is for mock mode only: a public HTTPS page is not
+allowed to open `ws://localhost`, so live mode always runs from the laptop as above.
+
 ## Demo video
 
 [docs/demo/demo.webm](docs/demo/demo.webm): 23 s at 1920×1080, recorded with `?emulate=1&demo=hands&record=1`
