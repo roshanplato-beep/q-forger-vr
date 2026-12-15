@@ -58,8 +58,14 @@ are not already running, checks `/health`, forwards both ports over USB and open
 `http://localhost:5173/?source=live` in the Quest Browser. `-Backend <path>` points it at another
 backend folder. Run it again after the cable drops.
 
-The Vercel build (https://qforge-vr.vercel.app) is for mock mode only: a public HTTPS page is not
-allowed to open `ws://localhost`, so live mode always runs from the laptop as above.
+### Hosted: no laptop needed
+
+https://qforge-vr.vercel.app/?source=live connects to Beni's backend hosted on Render
+(`wss://qforge-backend.onrender.com/ws`, set in `.env.production` for production builds; `?ws=`
+overrides it). Render's free plan sleeps after 15 minutes idle, so the first connection can take
+about a minute ("reconnecting" until it wakes), and a full run takes a few seconds longer than on the
+laptop (0.1 CPU). The dev server still uses `ws://localhost:8000/ws`: a public HTTPS page cannot open
+`ws://localhost`, so the laptop backend is only reachable through the USB setup above.
 
 ## Demo video
 

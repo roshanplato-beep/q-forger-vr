@@ -1,6 +1,6 @@
 // Entry point: read URL options, start the app, add the Enter VR button.
 //   ?source=mock|live      event source (default mock)
-//   ?ws=ws://host:8000/ws  backend URL for live mode (default ws://localhost:8000/ws)
+//   ?ws=ws://host:8000/ws  backend URL for live mode (default: VITE_WS_URL in builds, else ws://localhost:8000/ws)
 //   ?fixture=name.jsonl    mock recording in public/fixtures (default run_ghz5_cut.jsonl)
 //   ?speed=1               mock replay speed
 //   ?autoedit=1            mock replay does not wait for you to make the recorded cut
@@ -27,7 +27,8 @@ const app = new App(document.getElementById('app')!, {
   source: q.get('source') === 'live' ? 'live' : 'mock',
   render: q.get('render') === 'naive' ? 'naive' : 'optimized',
   hz: hz > 0 ? hz : null,
-  wsUrl: q.get('ws') ?? 'ws://localhost:8000/ws',
+  // Production builds (Vercel) take the hosted backend from .env.production; dev stays on localhost.
+  wsUrl: q.get('ws') ?? import.meta.env.VITE_WS_URL ?? 'ws://localhost:8000/ws',
   fixtureUrl: `${base}fixtures/${fixture}`,
   speed: Number(q.get('speed')) > 0 ? Number(q.get('speed')) : 1,
   autoEdit: q.get('autoedit') === '1',
